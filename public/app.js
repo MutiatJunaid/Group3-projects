@@ -1,8 +1,5 @@
 const API_URL = "/api/tasks";
 
-// Load tasks on page load
-window.onload = loadTasks;
-
 async function loadTasks() {
   const res = await fetch(API_URL);
   const tasks = await res.json();
@@ -14,7 +11,9 @@ async function loadTasks() {
     const li = document.createElement("li");
 
     li.innerHTML = `
-      ${task.text}
+      <span style="text-decoration:${task.completed ? "line-through" : "none"}">
+        ${task.text}
+      </span>
       <button onclick="deleteTask(${task.id})">Delete</button>
     `;
 
@@ -22,12 +21,15 @@ async function loadTasks() {
   });
 }
 
-// Add task (button click)
 async function addTask() {
   const input = document.getElementById("taskInput");
+
   const text = input.value.trim();
 
-  if (!text) return;
+  if (!text) {
+    alert("Task text required");
+    return;
+  }
 
   await fetch(API_URL, {
     method: "POST",
@@ -41,7 +43,6 @@ async function addTask() {
   loadTasks();
 }
 
-// Delete task
 async function deleteTask(id) {
   await fetch(`${API_URL}/${id}`, {
     method: "DELETE"
@@ -49,3 +50,5 @@ async function deleteTask(id) {
 
   loadTasks();
 }
+
+loadTasks();
