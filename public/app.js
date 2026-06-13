@@ -23,12 +23,16 @@ async function loadTasks() {
 
 async function addTask() {
   const input = document.getElementById("taskInput");
+  const error = document.getElementById("error");
 
   const text = input.value.trim();
 
   if (!text) {
-    alert("Task text required");
+    error.textContent = "Task text is required";
     return;
+  }
+
+  error.textContent = "";
   }
 
   await fetch(API_URL, {
