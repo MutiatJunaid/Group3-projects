@@ -11,3 +11,13 @@ button {
   padding: 8px;
   margin-left: 5px;
 }
+.error-message {
+  color: white;
+  background-color: #e74c3c;
+  padding: 8px;
+  border-radius: 5px;
+  width: 250px;
+  margin: 10px auto;
+  font-size: 14px;
+  display: none;
+}

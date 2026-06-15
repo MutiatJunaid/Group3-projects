@@ -26,14 +26,15 @@ async function addTask() {
   const error = document.getElementById("error");
 
   const text = input.value.trim();
+if (!text) {
+  error.textContent = "Please enter a task";
+  error.style.display = "block";
+  return;
+}
 
-  if (!text) {
-    error.textContent = "Task text is required";
-    return;
-  }
-
-  error.textContent = "";
-  }
+error.textContent = "";
+error.style.display = "none";
+  
 
   await fetch(API_URL, {
     method: "POST",
